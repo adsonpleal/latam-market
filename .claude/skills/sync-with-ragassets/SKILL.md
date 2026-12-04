@@ -3,6 +3,10 @@ name: sync-with-ragassets
 description: Refresh data/latam-items.json from the client tables published by ragassets. Use after a RO LATAM client update, when a new item is not found by the search, or when the catalogue looks old (a name in Spanish, a stale description).
 ---
 
+> **The project was discontinued on 2026-12-03.** The site is a notice page now, and the
+> catalogue this sync refreshes is served to nobody. Running it breaks nothing, but it also
+> reaches nobody — check with Adson before opening a sync PR here.
+
 # Sync the catalogue with ragassets
 
 ## Why this exists

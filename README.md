@@ -1,10 +1,23 @@
 # latam-market
 
+> ## ⚠️ Projeto descontinuado
+>
+> O site oficial pôs a proteção da Cloudflare na frente do mercado, e com ela não há como ler
+> as páginas de preço: nem por um servidor, como era até 15/09/2026, nem pelo navegador de
+> quem usa, que foi o que restou depois daquela data. Sem preço entrando, o que o site existia
+> para fazer deixou de ser possível.
+>
+> **https://mercado.latam-tools.com.br** agora serve só um aviso
+> ([`site/index.html`](site/index.html)) apontando para o
+> [mercado oficial](https://ro.gnjoyamericas.com/pt/intro/shop-search/trading).
+>
+> A interface continua neste repositório, em `web/`, e o CI continua conferindo que ela
+> compila e que os testes passam — ela só não é publicada. O resto deste README ficou no
+> presente: descreve a interface como ela estava no dia em que saiu do ar.
+
 Ferramentas para o mercado de jogadores do Ragnarok Online LATAM (**FREYA** e **NIDHOGG**):
 o inventário inteiro de um personagem a partir de um replay, uma busca no catálogo do jogo e
 uma lista de favoritos com preço e alerta consultados direto no site oficial.
-
-🔗 **https://mercado.latam-tools.com.br**
 
 Sem cadastro, sem login, sem servidor. Licença MIT.
 
@@ -66,19 +79,22 @@ o Vite serve o resto.
 | Comando | O que faz |
 |---|---|
 | `pnpm --filter web dev` | Interface com recarga automática |
-| `pnpm --filter web build` | Build de produção em `web/dist` |
+| `pnpm --filter web build` | Build da interface aposentada em `web/dist` (não é publicado) |
 | `pnpm --filter web test` | Testes da interface |
 | `pnpm --filter web typecheck` | Tipos |
 | `pnpm test` | Testes de `tools/` |
 | `pnpm sync:items` | Atualiza `data/latam-items.json` a partir do ragassets |
 
-Rode `pnpm sync:items` depois de uma atualização do cliente do jogo, quando um item novo
-não aparece na busca. O arquivo é versionado: o diff dele é a revisão da atualização.
+`pnpm sync:items` existia para a busca do site conhecer os itens novos depois de uma
+atualização do cliente. Sem busca no ar, ele não tem mais consumidor — o catálogo continua
+versionado porque a interface aposentada é gerada dele, e continua publicado em pt-BR pelo
+[ragassets](https://github.com/adsonpleal/ragassets) para quem precisar.
 
 ## Estrutura
 
 ```
-web/     o site inteiro (React + Vite): interface, leitura de replay, conexão com o mercado
+site/    o que é publicado hoje: a página de aviso, os cabeçalhos e os redirecionamentos
+web/     a interface aposentada (React + Vite): leitura de replay, conexão com o mercado
          e o gerador do catálogo — detalhes em web/README.md
 data/    latam-items.json, o catálogo do cliente do jogo em pt-BR (fonte do build)
 tools/   scripts de manutenção: sync do catálogo e anúncio de novidades no Discord
@@ -89,11 +105,11 @@ infra/   o roteiro do desligamento da VM
 
 Push na `main` → GitHub Actions (`.github/workflows/deploy.yml`) → **Cloudflare Pages**.
 
-O workflow roda typecheck, testes da raiz e do `web/`, o build (que gera o catálogo),
-confere que o `dist` tem `index.html`, `_headers` e os três JSON do catálogo, e publica com
-`wrangler pages deploy` no projeto `latam-market`. Os cabeçalhos de cache moram em
-[`web/public/_headers`](web/public/_headers). Quando a versão do `package.json` muda, o
-mesmo workflow anuncia as novidades no Discord.
+O workflow roda typecheck, testes da raiz e do `web/` e o build — que hoje serve só de
+conferência, porque o que é publicado é a pasta `site/`, não o `web/dist`. Ele confere que o
+`site/` tem `index.html`, `_headers` e `_redirects` e que o aviso ainda aponta para o mercado
+oficial, e publica com `wrangler pages deploy` no projeto `latam-market`. Quando a versão do
+`package.json` muda, o mesmo workflow anuncia as novidades no Discord.
 
 A migração da VM para o Pages teve passos manuais únicos, registrados em
 [`infra/DESLIGAMENTO.md`](infra/DESLIGAMENTO.md).

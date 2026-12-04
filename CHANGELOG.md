@@ -5,6 +5,14 @@ Mais recente primeiro. A seção do topo é a fonte do post de novidades no Disc
 
 ## Não lançado
 
+- **O site foi descontinuado.** O site oficial pôs a proteção da Cloudflare na frente do
+  mercado, e com ela não há como ler as páginas de preço — nem por um servidor, como era até
+  15/09/2026, nem pelo seu próprio navegador, que foi o que restou depois daquela data. Sem
+  preço para mostrar, o site não tem mais o que fazer. O endereço continua respondendo, agora
+  com um aviso e um link para o
+  [mercado oficial](https://ro.gnjoyamericas.com/pt/intro/shop-search/trading), que é onde
+  dá para ver preços e ofertas. Obrigado a quem usou, reportou e sugeriu coisas aqui. As
+  outras ferramentas da comunidade continuam no ar.
 - **O alerta de alta também avisa quando ninguém está vendendo o item.** O aviso sai uma
   vez enquanto não houver ofertas e pode sair de novo depois que alguma loja voltar a vender.
   Sugestão de IvanAbreu.

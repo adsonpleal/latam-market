@@ -1,5 +1,11 @@
 # Interface web
 
+> **Aposentada.** Desde que o mercado foi descontinuado, o que o Pages publica em
+> `mercado.latam-tools.com.br` é a pasta `site/` da raiz — uma página de aviso. Nada daqui vai
+> para o ar. O CI continua compilando e testando este diretório, e o resto deste arquivo
+> descreve a interface como ela era quando saiu: `public/_headers`, o `dist` e as rotas
+> abaixo valeriam de novo se ela voltasse, e hoje não valem.
+
 SPA em React + Vite, e o site inteiro: não há backend. Em produção `web/dist` é publicado no
 Cloudflare Pages em `mercado.latam-tools.com.br` como arquivos estáticos — sem API, sem
 proxy, sem URL base para configurar.
@@ -65,9 +71,9 @@ Ou seja: a coluna do GRF é pior que chutar. A regra final está em
 
 ## Deploy
 
-Não tem workflow próprio: `.github/workflows/deploy.yml`, na raiz, roda typecheck, testes e
-`pnpm --filter web build`, confere o `dist` e publica com `wrangler pages deploy` no projeto
-`latam-market` do Cloudflare Pages. Um push na `main` publica.
+Não tem workflow próprio: `.github/workflows/deploy.yml`, na raiz, roda os testes e
+`pnpm --filter web build` no job `conferir` — que não publica nada. Quem publica é o job
+`publicar`, e o que ele manda para o Cloudflare Pages é a pasta `site/`.
 
 Duas coisas do `dist` que o Pages lê por convenção: `_headers` (vem de `public/`, define o
 cache) e a **ausência** de `404.html` — sem ele o Pages serve o `index.html` para qualquer

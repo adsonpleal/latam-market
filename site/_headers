@@ -1,0 +1,10 @@
+# Cabeçalhos dos arquivos estáticos, lidos pelo Cloudflare Pages.
+#
+# Cinco minutos, e não `must-revalidate`: o aviso é a página menos volátil do repositório, e
+# uma revalidação por visita custaria uma ida ao servidor para sempre. Cinco minutos ainda
+# deixa corrigir o texto ou o endereço do mercado oficial no mesmo dia.
+
+/*
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
