@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mercado RO LATAM — descontinuado</title>
+    <meta
+      name="description"
+      content="O Mercado RO LATAM foi descontinuado: a proteção do site oficial impossibilita a consulta de preços. Use o mercado oficial do jogo."
+    />
+    <!-- O endereço continua sendo compartilhado: sem isto, cada link antigo aberto no
+         Discord ou no WhatsApp mostra o resumo da versão que funcionava. O título o
+         raspador tira da tag `title` sozinho. -->
+    <meta
+      property="og:description"
+      content="A proteção do site oficial impossibilita a consulta de preços. Use o mercado oficial do jogo."
+    />
+    <meta name="robots" content="noindex" />
+    <!-- O ícone mora aqui, e não no gateway de ícones: a página inteira é um arquivo, e uma
+         busca num terceiro domínio para desenhar 24 pixels custaria mais handshake que o
+         aviso todo. -->
+    <link rel="icon" href="favicon.png" />
+    <!-- Uma página só, sem build: o CSS mora aqui em vez de num arquivo que o navegador
+         precisaria buscar depois. Os tokens são os mesmos de web/src/styles.css, para a
+         página não parecer de outro site. -->
+    <style>
+      :root {
+        --bg: #f7f7f8;
+        --surface: #ffffff;
+        --border: #e3e3e8;
+        --text: #1a1a1e;
+        --muted: #6b6b76;
+        --accent: #2563eb;
+        --shadow: 0 4px 16px rgb(0 0 0 / 8%);
+
+        color-scheme: light dark;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #16161a;
+          --surface: #1e1e24;
+          --border: #303038;
+          --text: #e8e8ec;
+          --muted: #9a9aa6;
+          --accent: #60a5fa;
+          --shadow: 0 4px 16px rgb(0 0 0 / 40%);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+
+      main {
+        max-width: 640px;
+        padding: 32px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+
+      .brand {
+        font-weight: 700;
+        color: var(--muted);
+        margin: 0 0 4px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+        margin: 0 0 16px;
+      }
+
+      p {
+        margin: 0 0 16px;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .oficial {
+        display: inline-block;
+        padding: 10px 16px;
+        border: 1px solid var(--accent);
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      footer {
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      footer a {
+        white-space: nowrap;
+      }
+
+      footer p:last-child {
+        margin-bottom: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="brand">Mercado RO LATAM</p>
+      <h1>Este site foi descontinuado.</h1>
+
+      <p>
+        O site oficial pôs a proteção da Cloudflare na frente do mercado, e com ela não há
+        como ler as páginas de preço — nem por um servidor, como era até 15/09/2026, nem pelo
+        seu próprio navegador, que foi o que restou depois daquela data. Sem preço para
+        mostrar, o site não tem mais o que fazer.
+      </p>
+
+      <p>Para ver preços e ofertas, use o mercado oficial do jogo:</p>
+
+      <p>
+        <a
+          class="oficial"
+          href="https://ro.gnjoyamericas.com/pt/intro/shop-search/trading"
+          target="_blank"
+          rel="noreferrer noopener"
+          >Mercado oficial do RO LATAM →</a
+        >
+      </p>
+
+      <p>
+        Obrigado a quem usou, reportou e sugeriu coisas aqui nesses meses. As outras
+        ferramentas da comunidade continuam no ar.
+      </p>
+
+      <footer>
+        <p>
+          <a href="https://latam-tools.com.br/" target="_blank" rel="noreferrer noopener"
+            >LATAM Tools</a
+          >
+          •
+          <a href="https://discord.gg/JCXTqqWq9Q" target="_blank" rel="noreferrer noopener"
+            >Discord</a
+          >
+          •
+          <a
+            href="https://github.com/adsonpleal/latam-market"
+            target="_blank"
+            rel="noreferrer noopener"
+            >Código no GitHub</a
+          >
+        </p>
+        <p>
+          Ragnarok Online © Gravity Co., Ltd. &amp; Lee Myoungjin. Todos os ativos, dados e
+          imagens pertencem aos seus respectivos donos. Não é um serviço oficial.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

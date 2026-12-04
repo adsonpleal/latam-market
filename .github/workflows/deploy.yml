@@ -1,8 +1,8 @@
 name: Deploy
 
-# Um deploy por push na main. O site é estático — a interface, o catálogo gerado de
-# data/latam-items.json e nada mais —, então não há motivo para filtrar por caminho: qualquer
-# mudança em web/, data/ ou tools/ muda o que é publicado ou o que é testado.
+# Um deploy por push na main. O que vai para o ar é `site/`: uma página só, avisando que o
+# mercado foi descontinuado. A interface em `web/` não é mais publicada, mas continua no
+# repositório e continua sendo conferida aqui — se ela voltar algum dia, volta compilando.
 on:
   push:
     branches: [main]
@@ -15,7 +15,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Publicar não depende de conferir, e é de propósito. O que vai para o ar são três arquivos
+  # escritos à mão, que build nenhum toca; o que a conferência olha é a interface aposentada,
+  # que não vai para lugar nenhum. Se um `tsc` novo quebrar aquele código um dia, isso não
+  # pode impedir a correção de um link no aviso — que é a única manutenção que esta página
+  # ainda vai pedir.
+  publicar:
     runs-on: ubuntu-latest
     # Necessária para empurrar a tag `anunciado-v*` que registra o que já foi publicado
     # no Discord.
@@ -28,44 +33,20 @@ jobs:
           # package.json com a última tag `anunciado-v*`.
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-
+      # Sem `pnpm install`: nada neste job precisa de dependência. O `post-novidades.mjs`
+      # importa só builtins do Node, e os três arquivos de `site/` saem do checkout prontos.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
 
-      - run: pnpm install --frozen-lockfile
-
-      - name: Typecheck
-        run: pnpm --filter web typecheck
-
-      # Na raiz só sobraram os testes de tools/ (o sync do catálogo); o resto mora em web/. Tudo em processo, sem rede. Se quebrar, nada sobe.
-      - name: Testes
-        run: |
-          pnpm test
-          pnpm --filter web test
-
-      # O `prebuild` do web gera o catálogo (itens, descrições, intransferíveis) de
-      # data/latam-items.json em web/public/generated/, que o Vite copia para o dist.
-      - name: Build
-        run: pnpm --filter web build
-
-      # O `_headers` é o que dá `immutable` aos assets com hash e `must-revalidate` ao HTML;
-      # sem ele o Pages publica com o cache padrão e um deploy pode deixar tela branca em quem
-      # tinha o índice velho. Os três JSON gerados são o catálogo inteiro: sem eles a busca e
-      # o replay abrem vazios, sem erro nenhum no build.
+      # O `_headers` é o que dá o cache curto ao HTML; sem ele o Pages publica com o cache
+      # padrão e uma correção no texto demoraria a chegar. Arquivo versionado não some sozinho,
+      # mas some num refatorar — e aqui ele some em silêncio, sem nada vermelho.
       - name: Conferir os artefatos
         run: |
-          test -s web/dist/index.html
-          test -s web/dist/_headers
-          ls web/dist/assets/*.js >/dev/null
-          ls web/dist/generated/items.*.json \
-             web/dist/generated/descriptions.*.json \
-             web/dist/generated/untradable.*.json
-          du -sh web/dist
+          test -s site/index.html
+          test -s site/_headers
+          test -s site/favicon.png
 
       # Upload direto (direct upload) para o projeto `latam-market` do Cloudflare Pages. O
       # `--branch=main` é o que faz o deploy ser de PRODUÇÃO: qualquer outro nome de branch
@@ -82,7 +63,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy web/dist --project-name=latam-market --branch=main
+          command: pages deploy site --project-name=latam-market --branch=main
 
       # A referência é a última versão ANUNCIADA, não a do commit anterior.
       #
@@ -118,3 +99,35 @@ jobs:
         run: |
           git tag "anunciado-v${{ steps.ver.outputs.version }}"
           git push origin "anunciado-v${{ steps.ver.outputs.version }}"
+
+  # A interface de `web/` não é publicada desde que o mercado foi descontinuado, mas continua
+  # no repositório. Este job é o que mantém ela honesta: se voltar a ser publicada algum dia,
+  # volta compilando e com os testes passando.
+  #
+  # O `build` do web já roda `tsc --noEmit` antes do Vite, então não há passo de typecheck
+  # separado: seria o mesmo typecheck duas vezes.
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Na raiz só sobraram os testes de tools/ (o sync do catálogo e a guarda contra
+      # vazamento); o resto mora em web/. Tudo em processo, sem rede.
+      - name: Testes
+        run: |
+          pnpm test
+          pnpm --filter web test
+
+      - name: Build
+        run: pnpm --filter web build

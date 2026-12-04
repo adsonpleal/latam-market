@@ -1,4 +1,7 @@
-# Cabeçalhos dos arquivos estáticos, lidos pelo Cloudflare Pages.
+# Cabeçalhos dos arquivos estáticos do `dist` desta interface.
+#
+# DORMENTE: este `dist` não é publicado desde que o mercado foi descontinuado. O que o Pages
+# lê hoje é `site/_headers`, na raiz. Mexer aqui não muda nada no ar.
 #
 # O Vite carimba hash no nome de todo asset, e o build do catálogo faz o mesmo com os três
 # arquivos que gera (itens, descrições, intransferíveis) — todos podem ser imutáveis. O HTML NÃO pode: é ele que aponta para os hashes

@@ -42,7 +42,7 @@ const REPO = resolve(HERE, "..", "..", "..");
  * nomes de habilidade que casariam com a lista abaixo para sempre. Ele é dado de terceiro,
  * não texto nosso, então não é onde um vazamento nosso apareceria.
  */
-const ROOTS = ["web/src", "web/scripts", "web/public", "infra", "tools", ".github"];
+const ROOTS = ["site", "web/src", "web/scripts", "web/public", "infra", "tools", ".github"];
 const LOOSE_FILES = ["README.md", "CHANGELOG.md", "package.json", ".gitignore", "web/README.md"];
 
 const TEXT = /\.(ts|tsx|js|mjs|json|md|ya?ml|sh|html|css)$|^_headers$/;
